@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Torta de Limão — Receita</title>
+  <meta name="description" content="Receita completa de torta de limão." />
+
+  <!-- Google Fonts: Playfair Display (títulos) + Inter (texto) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #555555;
+      --accent: #0f766e; /* teal */
+      --card: #f7f7f8;
+      --focus: 3px solid #ffdd57;
+      --max-width: 1000px;
+      --radius: 14px;
+      --transition: 180ms ease;
+      --font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --base-size: 18px;
+    }
+
+    [data-theme="dark"]{
+      --bg: #0b0f12;
+      --text: #e6eef0;
+      --muted: #a8b3b6;
+      --accent: #22c1a6;
+      --card: #071019;
+    }
+
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--font-sans);
+      font-size: var(--base-size);
+      background: linear-gradient(180deg, var(--bg), var(--card));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:28px auto;
+      padding:20px;
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:18px;\    }
+
+    .brand{
+      display:flex; gap:12px; align-items:center;
+    }
+
+    .logo{width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,var(--accent), #7dd3c9); display:flex; align-items:center; justify-content:center; color: white; font-weight:700; font-family:var(--font-serif); font-size:1.05rem}
+
+    h1{ font-family:var(--font-serif); margin:0; font-size:1.65rem }
+    p.lead{ margin:4px 0 0; color:var(--muted); font-size:0.95rem }
+
+    /* Controls */
+    .controls{ display:flex; gap:8px; align-items:center }
+    .btn{ background:transparent; border:1px solid rgba(0,0,0,0.08); padding:8px 10px; border-radius:8px; cursor:pointer; transition:transform var(--transition); }
+    [data-theme="dark"] .btn{ border:1px solid rgba(255,255,255,0.06) }
+    .btn:focus{ outline:none; box-shadow: var(--focus) }
+    .btn:active{ transform:translateY(1px) }
+
+    main{ display:grid; grid-template-columns: 1fr 360px; gap:24px; align-items:start }
+    @media (max-width:980px){ main{ grid-template-columns:1fr } }
+
+    /* Card */
+    .card{ background:var(--card); border-radius:var(--radius); padding:18px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border:1px solid rgba(0,0,0,0.04) }
+    [data-theme="dark"] .card{ box-shadow:none; border:1px solid rgba(255,255,255,0.03) }
+
+    /* Recipe */
+    .hero{ display:flex; gap:18px; align-items:flex-start }
+    .hero img{ width:320px; max-width:40%; border-radius:12px; object-fit:cover; height:220px }
+    @media (max-width:980px){ .hero img{ width:100%; height:auto; max-width:none } }
+
+    .meta{ display:flex; gap:10px; flex-direction:column }
+    .meta .k{ font-size:0.85rem; color:var(--muted) }
+
+    h2{ font-family:var(--font-serif); margin-top:0 }
+
+    ul{ padding-left:1.15rem }
+
+    .steps ol{ padding-left:1.15rem }
+
+    /* Sidebar */
+    aside .card{ position:sticky; top:18px }
+    .nutr{ display:flex; gap:10px; justify-content:space-between; padding:6px 0 }
+
+    /* Accessibility helpers */
+    .sr-only{ position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden }
+
+    /* Footer */
+    footer{ margin-top:22px; text-align:center; color:var(--muted); font-size:0.95rem }
+
+    /* Focus styles for keyboard users */
+    :focus{ outline:none }
+    a:focus, button:focus, input:focus{ box-shadow:var(--focus) }
+
+    /* Controls small */
+    .toggle{ display:inline-flex; align-items:center; gap:8px }
+
+    /* Font-size variants */
+    .text-xs{ font-size:0.9rem }
+    .text-sm{ font-size:1rem }
+    .text-md{ font-size:1.125rem }
+    .text-lg{ font-size:1.25rem }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce){ *{ transition:none !important } }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main-content">Pular para o conteúdo principal</a>
+
+  <div class="container" id="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">TL</div>
+        <div>
+          <h1>Torta de Limão</h1>
+          <p class="lead">Receita clássica e fácil.</p>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Controles de visualização">
+        <div class="toggle" aria-hidden="false">
+          <label for="theme-toggle" class="sr-only">Alternar tema</label>
+          <button id="theme-toggle" class="btn" aria-pressed="false" title="Alternar claro/escuro">Tema 🌞/🌙</button>
+        </div>
+
+        <div class="toggle" aria-hidden="false">
+          <label for="decrease" class="sr-only">Diminuir fonte</label>
+          <button id="decrease" class="btn" title="Diminuir fonte">A-</button>
+          <label for="reset" class="sr-only">Redefinir fonte</label>
+          <button id="reset" class="btn" title="Tamanho padrão">A</button>
+          <label for="increase" class="sr-only">Aumentar fonte</label>
+          <button id="increase" class="btn" title="Aumentar fonte">A+</button>
+        </div>
+
+        <div class="toggle">
+          <button id="contrast" class="btn" title="Alto contraste">Contraste</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <article>
+        <section class="card">
+          <div class="hero">
+            <img src="torta-de-limao-receita-3.webp" />
+
+            <div class="meta"> 
+              <div>
+                <h2>Receita — Torta de Limão</h2>
+                <p class="k">Porções: <strong>8</strong> • Tempo total: <strong>1h30</strong> • Nível: <strong>Fácil</strong></p>
+              </div>
+
+              <div>
+                <p class="k">Ingredientes principais: <strong>limões, leite condensado, creme de leite, massa</strong></p>
+              </div>
+
+              <div>
+                <p class="k">Acessibilidade: navegação por teclado, texto grande, tema escuro disponível.</p>
+              </div>
+            </div>
+          </div>
+
+          <hr aria-hidden="true" style="margin:16px 0; border:none; height:1px; background:rgba(0,0,0,0.04)" />
+
+          <section>
+            <h3>Ingredientes</h3>
+            <ul>
+              <li>200 g de bolacha maisena (ou biscoito de sua preferência)</li>
+              <li>100 g de manteiga sem sal derretida</li>
+              <li>1 lata de leite condensado (395 g)</li>
+              <li>1 caixinha de creme de leite (200 g) — pode usar nata</li>
+              <li>120 ml (≈1/2 xícara) de suco de limão espremido (aprox. 3–4 limões)</li>
+              <li>Raspas de 1 limão para decorar</li>
+              <li>Opcional: claras para merengue ou chantilly para cobertura</li>
+            </ul>
+
+            <h3>Modo de Preparo</h3>
+            <div class="steps">
+              <ol>
+                <li><strong>Prepare a base:</strong> Triture as bolachas até virar farelo. Misture com a manteiga derretida até formar uma areia úmida. Forre uma forma de 22–24 cm pressionando bem. Leve à geladeira por 15–20 minutos para firmar.</li>
+
+                <li><strong>Recheio:</strong> Em uma tigela, misture o leite condensado com o creme de leite e o suco de limão. Mexa até obter um creme homogêneo e levemente firme. Prove: se preferir mais azedinho, acrescente um pouco mais de suco de limão (com moderação).</li>
+
+                <li><strong>Montagem:</strong> Despeje o recheio sobre a base fria e nivele com uma espátula. Leve à geladeira por pelo menos 4 horas (ideal: de um dia para o outro) para firmar bem.</li>
+
+                <li><strong>Finalização:</strong> Antes de servir, decore com raspas de limão. Se quiser merengue, bata 3 claras em neve com 6 colheres (sopa) de açúcar até ponto firme, coloque sobre a torta e doure rapidamente com um maçarico culinário ou leve ao forno em temperatura alta por 2–3 minutos só para dourar (vigie com atenção).</li>
+
+                <li><strong>Servir:</strong> Corte em fatias usando uma faca aquecida em água quente para cortes mais limpos.</li>
+              </ol>
+            </div>
+
+            <h3>Dicas</h3>
+            <ul>
+              <li>Use limões taiti para um sabor equilibrado; limão siciliano dá aroma mais perfumado.</li>
+              <li>Se quiser uma base mais crocante, toste levemente as bolachas antes de triturar.</li>
+              <li>Para versão vegana: use leite condensado vegano e creme vegetal firme; substitua manteiga por margarina vegana ou óleo de coco.</li>
+            </ul>
+          </section>
+        </section>
+
+        <footer class="card" style="margin-top:14px; display:flex; justify-content:space-between; align-items:center; gap:12px">
+          <div>
+            <strong>Tempo de preparo:</strong> 30 min • <strong>Tempo de refrigeração:</strong> 4–8 horas
+          </div>
+          <div style="color:var(--muted); font-size:0.95rem"></div>
+        </footer>
+      </article>
+
+      <aside>
+        <div class="card" aria-labelledby="sidebar-title">
+          <h3 id="sidebar-title">Informações Rápidas</h3>
+          <div class="nutr"><span>Porção</span><strong>1 fatia</strong></div>
+          <div class="nutr"><span>Calorias (estim.)</span><strong>~350 kcal</strong></div>
+          <div class="nutr"><span>Vegetariano</span><strong>Sim</strong></div>
+
+          <hr style="margin:12px 0; border:none; height:1px; background:rgba(0,0,0,0.04)">
+
+          <h4>Ferramentas</h4>
+          <ul>
+            <li>Forma 22–24 cm</li>
+            <li>Processador ou saco plástico e rolo para triturar bolachas</li>
+            <li>Espátula e tigelas</li>
+          </ul>
+
+          <hr style="margin:12px 0; border:none; height:1px; background:rgba(0,0,0,0.04)">
+
+        <div class="card" aria-labelledby="access-title">
+          <h4 id="access-title">Custo médio</h4>
+          <p style="margin:0">O custo total costuma ser baixo, especialmente quando comparado a outras sobremesas mais elaboradas. Isso faz dela uma ótima opção para quem deseja preparar algo saboroso sem gastar muito.</p>
+        <div style="height:12px"></div>
+
+        <div class="card" aria-labelledby="access-title">
+          <h4 id="access-title">Ocasiões ideais</h4>
+          <p style="margin:0">Essa receita é versátil e combina com diversas situações. Pode ser servida em almoços de família, festas de aniversário, encontros entre amigos ou até mesmo como uma sobremesa especial no dia a dia. Sua leveza e frescor fazem dela uma escolha perfeita para dias quentes, mas ela também agrada em qualquer época do ano.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Copyright © <span id="year"></span> — Projeto de receita acessível.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Init
+    const root = document.documentElement;
+    const page = document.getElementById('page');
+    const themeBtn = document.getElementById('theme-toggle');
+    const increase = document.getElementById('increase');
+    const decrease = document.getElementById('decrease');
+    const reset = document.getElementById('reset');
+    const contrastBtn = document.getElementById('contrast');
+
+    // Prefers dark if user system prefers
+    const userPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('site-theme');
+    const savedFont = localStorage.getItem('site-font-size') || 'md';
+    const savedContrast = localStorage.getItem('site-contrast');
+
+    function applyFont(sizeKey){
+      document.body.classList.remove('text-xs','text-sm','text-md','text-lg');
+      switch(sizeKey){
+        case 'xs': document.body.classList.add('text-xs'); break;
+        case 'sm': document.body.classList.add('text-sm'); break;
+        case 'lg': document.body.classList.add('text-lg'); break;
+        case 'md':
+        default: document.body.classList.add('text-md'); break;
+      }
+      localStorage.setItem('site-font-size', sizeKey);
+    }
+
+    function toggleTheme(force){
+      const isDark = force!==undefined ? force : (root.getAttribute('data-theme') === 'dark');
+      if(isDark){
+        root.removeAttribute('data-theme');
+        themeBtn.setAttribute('aria-pressed','false');
+        localStorage.setItem('site-theme','light');
+      } else {
+        root.setAttribute('data-theme','dark');
+        themeBtn.setAttribute('aria-pressed','true');
+        localStorage.setItem('site-theme','dark');
+      }
+    }
+
+    function toggleContrast(){
+      const current = page.getAttribute('data-contrast') === 'high';
+      if(current){
+        page.removeAttribute('data-contrast');
+        document.body.style.setProperty('--accent','#0f766e');
+        localStorage.removeItem('site-contrast');
+      } else {
+        page.setAttribute('data-contrast','high');
+        document.body.style.setProperty('--accent','#ffcc00');
+        localStorage.setItem('site-contrast','high');
+      }
+    }
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'T' || e.key === 't') { themeBtn.click(); }
+      if(e.key === '+') { increase.click(); }
+      if(e.key === '-') { decrease.click(); }
+      if(e.key === '0') { reset.click(); }
+    });
+
+    // Buttons
+    themeBtn.addEventListener('click', () => toggleTheme());
+    contrastBtn.addEventListener('click', () => toggleContrast());
+
+    increase.addEventListener('click', () => {
+      const cur = localStorage.getItem('site-font-size') || 'md';
+      const map = ['xs','sm','md','lg'];
+      let idx = map.indexOf(cur);
+      if(idx < map.length -1) idx++;
+      applyFont(map[idx]);
+    });
+
+    decrease.addEventListener('click', () => {
+      const cur = localStorage.getItem('site-font-size') || 'md';
+      const map = ['xs','sm','md','lg'];
+      let idx = map.indexOf(cur);
+      if(idx > 0) idx--;
+      applyFont(map[idx]);
+    });
+
+    reset.addEventListener('click', () => applyFont('md'));
+
+    // Load stored settings
+    if(savedTheme === 'dark' || (!savedTheme && userPrefersDark)){
+      root.setAttribute('data-theme','dark');
+      themeBtn.setAttribute('aria-pressed','true');
+    }
+    if(savedContrast === 'high'){
+      page.setAttribute('data-contrast','high');
+      document.body.style.setProperty('--accent','#ffcc00');
+    }
+
+    applyFont(savedFont);
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Accessibility: make controls reachable and announce changes
+    function announce(text){
+      let live = document.getElementById('a11y-live');
+      if(!live){
+        live = document.createElement('div');
+        live.id = 'a11y-live';
+        live.className = 'sr-only';
+        live.setAttribute('aria-live','polite');
+        document.body.appendChild(live);
+      }
+      live.textContent = text;
+    }
+
+    themeBtn.addEventListener('click', () => announce('Tema alterado'));
+    increase.addEventListener('click', () => announce('Tamanho da fonte aumentado'));
+    decrease.addEventListener('click', () => announce('Tamanho da fonte diminuído'));
+    reset.addEventListener('click', () => announce('Tamanho da fonte padrão'));
+    contrastBtn.addEventListener('click', () => announce('Contraste alternado'));
+
+    // Ensure images have meaningful alt text (already set) and responsive sizes
+  </script>
+</body>
+</html>
